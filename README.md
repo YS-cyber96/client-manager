@@ -1,4 +1,4 @@
-# YS Client Manager (web app)
+# Client Manager (web app)
 
 Client follow-up, loan pipeline and CTOS report checks. Runs in the browser and can be installed on a phone ("Add to Home screen").
 

@@ -1,5 +1,5 @@
 {
-  "name": "YS Client Manager",
+  "name": "Client Manager",
   "short_name": "Client Manager",
   "description": "Client follow-up, loan pipeline and CTOS checks for a financing consultant.",
   "start_url": "./#today",

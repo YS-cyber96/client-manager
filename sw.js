@@ -1,6 +1,6 @@
 // Lets the app open without internet. Always tries the network first so updates arrive,
 // and falls back to the saved copy when offline. Client data is not here (it is in localStorage).
-const CACHE = 'ycm-v1';
+const CACHE = 'ycm-v2';
 const FILES = ['./', './index.html', './ctos-rules.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './lib/pdf.min.mjs', './lib/pdf.worker.min.mjs'];
 
 self.addEventListener('install', (e) => {

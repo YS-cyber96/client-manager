@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YS Client Manager</title>
+<title>Client Manager</title>
+<meta name="apple-mobile-web-app-title" content="Client Manager">
+<meta name="application-name" content="Client Manager">
 <meta name="theme-color" content="#13100b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -47,7 +49,8 @@ pre,.scroll{overflow-x:auto}
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 aside{background:var(--side);color:#efe4cb;border-right:1px solid #2a2418;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
 .brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ecd292,#c9a24a 50%,#7a5f24);display:grid;place-items:center;color:#1a1408;font:700 18px Sora,sans-serif;box-shadow:0 6px 20px rgba(201,162,74,.25)}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#1f3a2e,#162b22);border:1px solid #2f5242;display:grid;place-items:center;color:#f0e4cc;font:700 18px Sora,sans-serif;position:relative;padding-bottom:4px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.logo::after{content:"";position:absolute;left:35%;right:35%;bottom:22%;height:3px;border-radius:2px;background:#e8852e}
 .brand b{display:block;font:600 17px Sora,"Noto Sans SC",sans-serif;color:#f6ecd4}.brand small{color:#a08f6c;font-size:13px}
 aside a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:#bcae8f;text-decoration:none;font-weight:500;min-height:44px}
 aside a:hover{background:rgba(201,162,74,.08);color:#f2e6c8}
