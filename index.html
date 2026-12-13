@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YS Client Manager</title>
+<meta name="theme-color" content="#13100b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0d09;--side:#13100b;--card:#1b1711;--card2:#221d15;--line:#30291d;--ink:#f3ead6;--mut:#a5977a;--gold:#c9a24a;--gold2:#e2c57d;--deep:#7a5f24;--gs:rgba(201,162,74,.13);--red:#e57262;--rs:rgba(229,114,98,.14);--ok:#7cc495;--os:rgba(124,196,149,.13)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Sora,"Noto Sans SC",sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font-weight:500}
+button:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.pri{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--deep));border:0;color:#1a1408;font-weight:700}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+</svg>
+
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#efe4cb;border-right:1px solid #2a2418;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#ecd292,#c9a24a 50%,#7a5f24);display:grid;place-items:center;color:#1a1408;font:700 18px Sora,sans-serif;box-shadow:0 6px 20px rgba(201,162,74,.25)}
+.brand b{display:block;font:600 17px Sora,"Noto Sans SC",sans-serif;color:#f6ecd4}.brand small{color:#a08f6c;font-size:13px}
+aside a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:#bcae8f;text-decoration:none;font-weight:500;min-height:44px}
+aside a:hover{background:rgba(201,162,74,.08);color:#f2e6c8}
+aside a[aria-current=page]{background:linear-gradient(90deg,rgba(201,162,74,.22),rgba(201,162,74,.04));color:#f2d998;box-shadow:inset 3px 0 0 #c9a24a}
+aside .cnt{margin-left:auto;font-size:12px;background:#c9a24a;color:#1a1408;border-radius:99px;padding:1px 8px;font-weight:700}
+aside .sp{flex:1}
+aside .newb{width:100%;display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px}
+.sync{font-size:12px;color:#8f805f;padding:8px;line-height:1.4;display:flex;gap:8px}
+.sync i{width:8px;height:8px;border-radius:50%;background:#8f805f;margin-top:4px;flex:none}
+.sync.on i{background:#7cc495;box-shadow:0 0 0 3px rgba(124,196,149,.2)}
+main{padding:26px clamp(16px,3vw,40px) 90px;max-width:1300px;width:100%}
+.bar-m{display:none}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{display:none}
+ .bar-m{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:15;background:var(--side);border-top:1px solid #2a2418;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bar-m a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#a5977a;text-decoration:none;font-size:12px;padding:6px 0;min-height:48px}
+ .bar-m a[aria-current=page]{color:#e2c57d}
+ .fab{position:fixed;right:16px;bottom:84px;z-index:16;width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+ .mtop{display:flex!important}}
+.mtop{display:none;align-items:center;gap:10px;margin-bottom:16px}
+.fab-d{display:none}@media(max-width:900px){.fab-d{display:grid}}
+</style>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">YS</div><div><b>Client Manager</b><small>Client follow-up</small></div></div>
+ <a href="#today" data-t="today"><svg class="i"><use href="#i-home"/></svg>Today<span class="cnt" id="nToday" hidden></span></a>
+ <a href="#pipeline" data-t="pipeline"><svg class="i"><use href="#i-pipe"/></svg>Pipeline</a>
+ <a href="#clients" data-t="clients"><svg class="i"><use href="#i-users"/></svg>Clients</a>
+ <a href="#sources" data-t="sources"><svg class="i"><use href="#i-chart"/></svg>Lead sources</a>
+ <a href="#ctos" data-t="ctos"><svg class="i"><use href="#i-doc"/></svg>CTOS analysis</a>
+ <a href="#settings" data-t="settings"><svg class="i"><use href="#i-cog"/></svg>Settings &amp; backup</a>
+ <div class="sp"></div>
+ <button class="pri newb" data-add><svg class="i"><use href="#i-plus"/></svg>New client</button>
+ <div class="sync" id="sync"><i></i><span id="status">Loading…</span></div>
+</aside>
+<nav class="bar-m">
+ <a href="#today" data-t="today"><svg class="i"><use href="#i-home"/></svg>Today</a>
+ <a href="#pipeline" data-t="pipeline"><svg class="i"><use href="#i-pipe"/></svg>Pipeline</a>
+ <a href="#clients" data-t="clients"><svg class="i"><use href="#i-users"/></svg>Clients</a>
+ <a href="#sources" data-t="sources"><svg class="i"><use href="#i-chart"/></svg>Sources</a>
+ <a href="#ctos" data-t="ctos"><svg class="i"><use href="#i-doc"/></svg>CTOS</a>
+ <a href="#settings" data-t="settings"><svg class="i"><use href="#i-cog"/></svg>Settings</a>
+</nav>
+<button class="pri fab fab-d" data-add aria-label="New client"><svg class="i" style="width:26px;height:26px"><use href="#i-plus"/></svg></button>
+
+<main>
+<div class="mtop"><div class="logo" style="width:38px;height:38px;font-size:15px">YS</div><b style="font-family:Sora">Client Manager</b><span class="sync" id="sync2" style="margin-left:auto;padding:0"><i></i></span></div>
+
+<style>
+section[data-v]{display:none}section[data-v].on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-bottom:26px}
+.hcard{border-radius:22px;padding:24px;position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,#3a2e15 0%,#1d170e 55%,#141009 100%);border:1px solid #3d321c;color:#f3ead6}
+.hcard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(226,197,125,.22),transparent 70%)}
+.hi{display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.greet{font-size:14px;color:#c8b68e}
+.hcard h1{font-size:clamp(28px,3.6vw,40px);margin:6px 0 8px;color:#f8efd9}
+.hcard p{margin:0;color:#cdbf9f;font-size:15px}
+.ring{width:132px;height:132px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring .t b{font:700 32px Sora,sans-serif;color:#f2d998;display:block}.ring .t small{font-size:12px;color:#b9a98a}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px;position:relative;z-index:1}
+.kp div{background:rgba(255,255,255,.04);border:1px solid rgba(226,197,125,.16);border-radius:14px;padding:12px}
+.kp .num{font-size:clamp(22px,2.6vw,28px);display:block;color:#f8efd9}
+.kp span:last-child{font-size:13px;color:#b9a98a}
+.kp .hot .num{color:#ff9585}
+.focus{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.focus h2{font-size:18px;display:flex;gap:8px;align-items:center;color:var(--gold2)}
+.focus .sub{margin:4px 0 12px}
+.fi{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.fi:first-of-type{border-top:0}
+.fi .why{font-size:13px;color:var(--mut)}
+.fi>div:nth-child(2){flex:1}.fi .amt{flex:none;margin-left:auto;text-align:end;font:600 15px Sora,sans-serif;white-space:nowrap}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.kp{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kp div{padding:10px 8px}.ring{width:108px;height:108px}}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0 4px}
+.sh h2{font-size:22px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));transform:translateY(-1px)}
+.card.over{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:linear-gradient(180deg,var(--rs),var(--card) 60%)}
+.ch{display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px Sora,sans-serif;color:#1a1408;background:linear-gradient(135deg,#ecd292,#c9a24a 60%,#8a6d2b)}
+.ch h3{font-size:17px}.ch .p{font-size:13px;color:var(--mut)}
+.ch .amt{margin-left:auto;text-align:end}.ch .amt b{font:600 17px Sora,sans-serif;color:var(--gold2);display:block}.ch .amt small{font-size:12px;color:var(--mut)}
+.steps{display:flex;gap:4px;align-items:center}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.f{background:linear-gradient(90deg,var(--deep),var(--gold))}
+.steps i.lost{background:var(--mut)}
+.stl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.stl b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{white-space:nowrap;display:inline-flex;gap:5px;align-items:center;font-size:12.5px;padding:3px 9px;border-radius:99px;background:var(--gs);color:var(--gold2);font-weight:500}
+.tag.r{background:var(--rs);color:var(--red)}.tag.ok{background:var(--os);color:var(--ok)}
+.tag svg.i{width:14px;height:14px}
+.note{font-size:13.5px;color:var(--mut);border-left:2px solid var(--line);padding-left:10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.acts button,.acts a{min-height:40px;padding:0 11px;font-size:14px;display:inline-flex;align-items:center;gap:6px;border-radius:10px}
+.acts .go{background:var(--gs);border-color:transparent;color:var(--gold2);font-weight:600}
+.acts a{border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok);text-decoration:none;font-weight:600}
+.acts svg.i{width:16px;height:16px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:18px;color:var(--mut);text-align:center;grid-column:1/-1}
+.empty button{margin-top:12px}
+</style>
+<section data-v="today">
+ <div class="hero">
+  <div class="hcard">
+   <div class="hi">
+    <div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8a6d2b"/><stop offset="1" stop-color="#ecd292"/></linearGradient></defs><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(226,197,125,.14)" stroke-width="11"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gg)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .6s"/></svg><div class="t"><div><b id="ringN">0/0</b><small>followed up today</small></div></div></div>
+    <div style="flex:1 1 240px"><div class="greet" id="hello">Good morning, YS</div><h1 id="heroT">Today's follow-ups</h1><p id="heroP">Loading…</p></div>
+   </div>
+   <div class="kp">
+    <div class="hot"><span class="num" id="kOver">–</span><span>Overdue</span></div>
+    <div><span class="num" id="kStuck">–</span><span>Stuck cases</span></div>
+    <div><span class="num" id="kAct">–</span><span>Active clients</span></div>
+   </div>
+  </div>
+  <div class="focus">
+   <h2><svg class="i"><use href="#i-alert"/></svg>Today's focus</h2>
+   <p class="sub">The three clients overdue the longest. Handle them first.</p>
+   <div id="focusList"></div>
+  </div>
+ </div>
+ <div class="sh"><h2>Contact today</h2><span class="sub" id="todayCnt"></span></div>
+ <p class="sub">Overdue first, then due today, then active clients with no follow-up date.</p>
+ <div class="grid" id="todayList"></div>
+ <div class="sh"><h2>Stuck cases</h2></div><p class="sub" id="stuckSub"></p>
+ <div class="grid" id="stuckList"></div>
+ <div class="sh"><h2>Next 7 days</h2></div><p class="sub">Scheduled follow-ups. Prepare ahead.</p>
+ <div class="grid" id="weekList"></div>
+</section>
+
+<style>
+.ph{margin-bottom:20px}.ph h1{font-size:clamp(28px,3.6vw,40px)}.ph p{color:var(--mut);margin:6px 0 0}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big div:first-child{background:radial-gradient(120% 140% at 0% 0%,#3a2e15,#1d170e 70%);border-color:#3d321c;color:#f3ead6}
+.big div:first-child span:last-child{color:#c8b68e}
+.big .num{font-size:clamp(24px,3vw,34px);display:block;color:var(--gold2);margin-bottom:4px}
+.big div:first-child .num{color:#f2d998}
+.big span:last-child{font-size:14px;color:var(--mut)}
+@media(max-width:700px){.big{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;grid-template-columns:repeat(7,minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.col header{display:flex;justify-content:space-between;align-items:baseline}
+.col header b{font:600 15px Sora,"Noto Sans SC",sans-serif}
+.col header span{font:700 20px Sora,sans-serif;color:var(--gold2)}
+.col .lvl{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.col .lvl i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--gold))}
+.mini{background:var(--card2);border:1px solid transparent;border-radius:12px;padding:9px 10px;cursor:pointer;font-size:14px;text-align:start;min-height:auto;width:100%;display:block}
+.mini:hover{border-color:var(--gold)}
+.mini b{display:block;font-weight:600}.mini small{color:var(--mut);font-size:12px}
+.mini.over{box-shadow:inset 3px 0 0 var(--red)}
+.col .none{font-size:13px;color:var(--mut);text-align:center;padding:10px 0}
+</style>
+<section data-v="pipeline">
+ <div class="ph"><h1 id="pipeTitle">Pipeline</h1><p>How many clients sit in each stage. Tap a name to open the client.</p></div>
+ <div class="big">
+  <div><span class="num" id="pAct">–</span><span>Active clients</span></div>
+  <div><span class="num" id="pBank">–</span><span>Submitted or approved</span></div>
+  <div><span class="num" id="pMonth">–</span><span>Disbursed this month</span></div>
+ </div>
+ <div class="board" id="board"></div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters input{flex:2 1 240px}.filters select{flex:1 1 150px}
+input,select,textarea{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 10px}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:12.5px;color:var(--mut);font-weight:600;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n{font-family:Sora,sans-serif}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--gs)}
+.nm{display:flex;gap:10px;align-items:center}.nm .av{width:34px;height:34px;font-size:13px}
+.red{color:var(--red);font-weight:600}
+</style>
+<section data-v="clients">
+ <div class="ph"><h1 id="cliTitle">All clients</h1><p>Sorted by next follow-up. Overdue dates are in red.</p></div>
+ <div class="filters">
+  <input id="q" type="search" placeholder="Search name, phone, notes…" aria-label="Search">
+  <select id="fStage" aria-label="Stage"></select>
+  <select id="fLead" aria-label="Lead source"></select>
+  <select id="fProd" aria-label="Product"></select>
+ </div>
+ <div class="tbl"><table class="stack"><thead><tr><th>Client</th><th>Product</th><th>Lead source</th><th>Stage</th><th>Docs</th><th>Next follow-up</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+
+<style>
+.srow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.sbar{height:30px;background:var(--card2);border-radius:8px;overflow:hidden;position:relative}
+.sbar i{position:absolute;left:0;top:0;bottom:0;background:var(--gs);border-radius:8px}
+.sbar i.a{background:linear-gradient(90deg,var(--deep),var(--gold))}
+.srow .v{text-align:end;font-size:13.5px;color:var(--mut);white-space:nowrap}.srow .v b{color:var(--ink);font:600 16px Sora,sans-serif}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+@media(max-width:600px){.srow{grid-template-columns:5.5em minmax(0,1fr)}.srow .v{grid-column:1/-1;text-align:start;white-space:normal}}
+</style>
+<section data-v="sources">
+ <div class="ph"><h1 id="srcTitle">Which lead source converts</h1><p>“Submitted+” means the client reached Submitted, Approved or Disbursed. Lost clients don't count as converted.</p></div>
+ <div class="tbl" style="padding:14px 18px">
+  <div class="legend"><span><i style="background:var(--gs)"></i>All clients</span><span><i style="background:var(--gold)"></i>Submitted+</span></div>
+  <div id="leadRows"></div>
+ </div>
+ <div class="sh"><h2>Normal leads by platform</h2></div>
+ <div class="tbl" style="padding:14px 18px"><div id="nRows"></div></div>
+ <div class="sh"><h2>Marketing leads by platform</h2></div>
+ <div class="tbl" style="padding:14px 18px"><div id="srcRows"></div></div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:12px 0}
+label{display:block;font-size:13.5px;color:var(--mut);font-weight:500}
+label>input,label>select,label>textarea{margin-top:6px;color:var(--ink);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.panel h2{font-size:18px;margin-bottom:6px}
+</style>
+<section data-v="ctos">
+ <div class="ph"><h1>CTOS analysis</h1><p>Upload a client's CTOS report (PDF). The app reads it on this device with fixed rules and flags late payment, card utilisation, SAA, trade reference, legal cases and credit applications.</p></div>
+ <div class="panel">
+  <label class="drop" id="ctDrop"><input type="file" id="ctFile" accept="application/pdf" hidden><svg class="i"><use href="#i-doc"/></svg><b id="ctFn">Choose CTOS report (PDF)</b><small>Or drop it here. Use the original PDF downloaded from CTOS. The report is read on this device and is not saved; only the result is.</small></label>
+  <div class="row" style="align-items:center"><button class="pri" id="ctGo" disabled style="padding:0 22px">Analyse report</button><span id="ctMsg" class="sub" style="margin:0"></span></div>
+ </div>
+ <div id="ctRes" hidden>
+  <div class="panel"><h2 id="ctVerdict"></h2><p id="ctLine" style="margin:8px 0 4px;font-size:17px"></p><p class="sub" id="ctWho"></p><div class="ck" id="ctRows"></div></div>
+  <div class="panel"><div class="aisum" id="ctSum"></div></div>
+  <div class="panel"><h2>Save to client</h2><div class="row"><select id="ctCli" style="flex:1 1 220px;width:auto" aria-label="Client"></select><button class="pri" id="ctSave">Save</button><button id="ctCopy">Copy summary</button></div><p class="sub" style="margin:0">The rules can miss or misread parts of a report. Check the red flags against the original before advising the client. Flags are rules of thumb, not bank policy.</p></div>
+ </div>
+</section>
+
+<section data-v="settings">
+ <div class="ph"><h1>Settings &amp; backup</h1><p>Adjust rules, try sample data, or back up your clients.</p></div>
+ <div class="panel"><h2>Rules</h2>
+  <div class="sgrid">
+   <label>Days in one stage before a case counts as stuck<input id="sStuck" type="number" min="1"></label>
+   <label>CTOS: card utilisation above this % is a red flag<input id="sUtil" type="number" min="1" max="100"></label>
+   <label>CTOS: credit applications (12 months) above this number is a red flag<input id="sApps" type="number" min="0"></label>
+  </div></div>
+ <div class="panel"><h2>Try it out</h2><p class="sub">Add 5 sample clients to see every page in action. Remove them when you're done.</p>
+  <div class="row"><button id="sampleBtn">Add sample clients</button><button id="clearSample">Remove sample clients</button></div></div>
+ <div class="panel"><h2>Backup</h2>
+  <p class="sub">For now your clients are saved only on this device. Download a backup often, and keep it somewhere safe such as Google Drive.</p>
+  <div class="row"><button id="dlJson" class="pri">Download backup file</button><button id="copyJson">Copy all data (JSON)</button></div>
+  <label>Restore from a backup file<input id="importFile" type="file" accept="application/json,.json"></label>
+  <label style="margin-top:12px">Or paste a backup you copied earlier<textarea id="importTxt" rows="3"></textarea></label>
+  <div class="row"><button id="importBtn">Import pasted backup</button></div>
+  <p class="sub" style="margin-top:8px">Don't enter IC numbers, bank account numbers or passwords. The backup file is plain text, so keep it private.</p></div>
+</section>
+</main>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,6,3,.7);backdrop-filter:blur(3px);display:none;z-index:20;padding:16px;overflow:auto}
+.ov.on{display:block}
+.dlg{background:var(--bg);border:1px solid var(--line);max-width:760px;margin:2vh auto;border-radius:22px;overflow:hidden}
+.dh{padding:18px 22px;background:radial-gradient(120% 160% at 0% 0%,#3a2e15,#1a150d 70%);color:#f3ead6;display:flex;gap:12px;align-items:center}
+.dh h2{font-size:20px;flex:1}
+.dh button{background:transparent;border-color:rgba(226,197,125,.3);color:#e2c57d;width:44px;padding:0}
+.db{padding:6px 22px 4px}
+.fs{padding:16px 0;border-bottom:1px solid var(--line)}
+.fs:last-child{border-bottom:0}
+.fs h4{margin:0 0 12px;font:600 14px Sora,"Noto Sans SC",sans-serif;color:var(--gold2);display:flex;gap:8px;align-items:center;justify-content:space-between}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.f2 .w{grid-column:1/-1}
+@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}}
+.stp{display:flex;flex-wrap:wrap;gap:6px}
+.stp button{min-height:38px;font-size:14px;padding:0 12px;border-radius:99px}
+.stp button[aria-pressed=true]{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
+.dp{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}.dp i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--gold))}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px}
+.docs label{display:flex;gap:10px;align-items:center;color:var(--ink);min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);cursor:pointer}
+.docs label:has(input:checked){border-color:var(--gold);background:var(--gs)}
+.docs input{width:18px;min-height:18px;accent-color:var(--gold);margin:0}
+.quick{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.quick button{min-height:36px;font-size:13px;padding:0 10px;border-radius:99px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:16px 22px;border-top:1px solid var(--line);background:var(--card)}
+.del{color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,transparent);background:transparent}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#241e13;border:1px solid #4a3c1f;color:#f3ead6;padding:10px 10px 10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:30;max-width:92vw;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+@media(max-width:900px){.toast{bottom:84px}}
+.toast.on{display:flex}.toast button{white-space:nowrap;background:transparent;color:#e2c57d;border:0;font-weight:700;min-height:36px}
+.ck{display:grid;gap:6px;margin-top:14px}
+.ckr{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px}
+.ckr.r{border-color:color-mix(in srgb,var(--red) 50%,var(--line));background:var(--rs)}
+.ckr .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--line)}
+.ckr.g .dot{background:var(--ok)}.ckr.a .dot{background:var(--gold)}.ckr.r .dot{background:var(--red)}
+.ckr b{flex:1;font-weight:600}.ckr span{color:var(--mut);text-align:end}.ckr.r span{color:var(--red)}
+.cklbl{font-size:13.5px;color:var(--mut);font-weight:500}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:30px 16px;border:1.5px dashed var(--line);border-radius:16px;cursor:pointer;color:var(--ink)}
+.drop:hover,.drop.on{border-color:var(--gold);background:var(--gs)}
+.drop svg.i{width:34px;height:34px;color:var(--gold2)}
+.drop small{color:var(--mut);font-size:13px;max-width:56ch}
+.aisum ul{margin:8px 0;padding-left:20px}.aisum li{margin:6px 0;font-size:16px}
+.nlog{display:grid;gap:8px;margin-top:6px}
+.ni{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ni .nh{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);flex-wrap:wrap}.ni .nh span{flex:1 1 180px}
+.ni p{margin:4px 0 0;white-space:pre-wrap;font-size:15px;color:var(--ink)}
+.ni button{min-height:34px;padding:0 10px;font-size:13px;border-radius:9px}.ni textarea{margin-top:6px}
+.aih{font:600 15px Sora,"Noto Sans SC",sans-serif;color:var(--gold2);margin:18px 0 6px}.aih:first-child{margin-top:0}
+.aisum table{font-size:14px}.aisum td.n,.aisum th.n{text-align:end;white-space:nowrap}
+.util{margin:10px 0 0;font-size:15px}.amb{color:var(--gold2);font-weight:600}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+ <form class="dlg" id="form" novalidate>
+  <div class="dh"><div class="av" id="dAv">+</div><h2 id="dlgT">New client</h2><button type="button" id="xBtn" aria-label="Close">✕</button></div>
+  <div class="db">
+   <div class="fs"><h4>Lead source</h4><div class="stp" id="fL" role="group" aria-label="Lead source"></div>
+    <div class="f2" id="mktBox" style="margin-top:12px">
+     <label>Platform<select id="fSrc"></select></label>
+     <input id="fPost" type="hidden">
+    </div></div>
+   <div class="fs"><h4>Client details</h4><div class="f2">
+    <label>Name *<input id="fName" autocomplete="off"></label>
+    <label>Phone (WhatsApp)<input id="fPhone" inputmode="tel" placeholder="60123456789"></label>
+    <label>Product<select id="fP"></select></label>
+    <div class="w"><span class="cklbl">Worker</span><div class="stp" id="fW" role="group" aria-label="Worker" style="margin-top:6px"></div></div>
+   </div></div>
+   <div class="fs"><h4>Stage</h4><div class="stp" id="fS" role="group" aria-label="Stage"></div></div>
+   <div class="fs"><h4><span>Document checklist</span><span id="docCnt" style="color:var(--mut);font-weight:500"></span></h4><div class="dp"><i id="docBar" style="width:0"></i></div><div class="docs" id="fDocs"></div></div>
+   <div class="fs" id="ckBox"><h4><span>CTOS / CCRIS check</span><span id="ckSum" style="color:var(--mut);font-weight:500"></span></h4>
+    <p class="sub" id="ckNone" style="margin:-4px 0 10px">No CTOS analysis yet. Upload the client's CTOS report below.</p>
+    <div class="row" style="align-items:center;margin:0 0 6px"><label class="drop" id="ckDrop" style="padding:10px 14px;flex-direction:row;flex:1 1 260px;justify-content:center"><input type="file" id="ckFile" accept="application/pdf" hidden><svg class="i" style="width:22px;height:22px"><use href="#i-doc"/></svg><b id="ckFn" style="font-weight:500">Choose CTOS report (PDF)</b></label><button type="button" class="pri" id="ckRun" disabled style="padding:0 20px">Analyse</button></div>
+    <p class="sub" id="ckMsg" style="margin:0 0 4px"></p>
+    <div class="ck" id="ckOut"></div>
+    <div class="aisum" id="ckAi"></div>
+    <div class="row"><button type="button" id="ckCopy">Copy summary</button></div>
+   </div>
+   <div class="fs"><h4>Follow-up</h4><div class="f2">
+    <label>Next follow-up<input id="fNext" type="date"><div class="quick" id="quick"><button type="button" data-q="0">Today</button><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="3">+3 days</button><button type="button" data-q="7">+7 days (default)</button></div></label>
+    <label>Last contacted<input id="fLast" type="date"></label>
+    <div class="w"><span class="cklbl">Notes</span>
+     <div class="nlog" id="nLog"></div>
+     <textarea id="fNotes" rows="2" placeholder="Write a new note…" aria-label="New note" style="margin-top:8px"></textarea>
+     <div class="row" style="margin:8px 0 0;align-items:center"><button type="button" id="nAdd">Add note</button><span class="sub" style="margin:0">Each note is stamped with the time. You can edit or delete it within 24 hours.</span></div>
+    </div>
+   </div></div>
+  </div>
+  <div class="foot"><button type="button" class="del" id="delBtn">Delete client</button><span style="display:flex;gap:8px"><button type="button" id="cancelBtn">Cancel</button><button class="pri" type="submit" style="padding:0 22px">Save</button></span></div>
+ </form>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" type="button">Undo</button></div>
+
+<script src="ctos-rules.js"></script>
+<script>
+{
+const STAGES=['Enquiry','Collecting docs','Assessment','Submitted','Approved','Disbursed','Lost'];
+const FLOW=STAGES.slice(0,6);
+const DONE=['Disbursed','Lost'];
+const PRODS=['BCS','Personal Loan','SME Loan','Refinance','Cashout Property','CCS'];
+const PROD_OLD={'SME':'SME Loan','Cash-out':'Cashout Property'};
+const LEADS=['Normal Lead','Marketing Lead','Referral'];
+const PLAT={'Normal Lead':['Xiaohongshu','Facebook','TikTok','Instagram','WhatsApp','Others'],'Marketing Lead':['Telegram','Douyin','Others']};
+const hasPlat=l=>!!PLAT[l];
+const WORK=['Malaysia workers','Singapore workers'];
+const DOCS_MY=['IC copy','6-month payslips','EPF statement','6-month bank statements','CTOS report'];
+const DOCS_SG=['IC copy','6-month payslips','NOA (last 2 years)','Work permit','6-month bank statements','CTOS report'];
+const docList=w=>w==='Singapore workers'?DOCS_SG:DOCS_MY;
+const ST_OLD={'询问':'Enquiry','收文件':'Collecting docs','评估':'Assessment','已提交':'Submitted','已批准':'Approved','已放款':'Disbursed','流失':'Lost'};
+const PLAT_OLD={'小红书':'Xiaohongshu','其他':'Others','Other':'Others'};
+function norm(v){const c={...v};c.stage=ST_OLD[c.stage]||c.stage||'Enquiry';c.product=PROD_OLD[c.product]||c.product||'BCS';const d={};Object.keys(c.docs||{}).forEach(k=>{if(c.docs[k])d[k]=true});c.docs=d;
+ if(!c.lead){c.lead=c.src==='转介'?'Referral':c.src&&c.src!=='其他'?'Marketing Lead':'Normal Lead'}
+ c.src=c.src==='转介'?'':(PLAT_OLD[c.src]||c.src||'');return c}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fmt=s=>s?pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const initials=s=>{const w=String(s||'?').trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()};
+const nice=s=>{if(!s)return '';const d=diff(today(),s);return d===0?'today':d===1?'tomorrow':d===-1?'yesterday':d<0?(-d)+' days ago':'in '+d+' days'};
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+let set=Object.assign({stuck:7,util:80,apps:3},ls.get('ysc_set',{}));
+let C={};let mode='wait';
+
+/* Storage: this device only (cloud sync comes later) */
+function persist(){if(!ls.set('ysc_clients',C))status('Could not save on this device. Storage may be full.',false)}
+async function save(c){C[c.id]=c;persist();render()}
+async function remove(id){delete C[id];persist();render()}
+function status(t,ok){$('status').textContent=t;['sync','sync2'].forEach(i=>$(i).classList.toggle('on',!!ok));$('sync2').title=t}
+function load(){mode='local';const L=ls.get('ysc_clients',{});C={};Object.values(L).forEach(v=>{if(v&&v.id)C[v.id]=norm(v)});status('Saved on this device. Back up often in Settings.',true);render();
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+
+const active=()=>Object.values(C).filter(c=>!DONE.includes(c.stage));
+const missing=c=>docList(c.work).filter(d=>!(c.docs||{})[d]);
+const DOCSTAGE=['Collecting docs','Assessment'];
+function isStuck(c){const s=c.stageSince?diff(c.stageSince,today()):0;const m=DOCSTAGE.includes(c.stage)?missing(c):[];return {days:s,stuck:s>=set.stuck,m}}
+function steps(c){const i=FLOW.indexOf(c.stage);const lost=c.stage==='Lost';return '<div class="steps">'+FLOW.map((s,j)=>'<i class="'+(lost?'lost':j<=i?'f':'')+'"></i>').join('')+'</div>'}
+const leadTag=c=>'<span class="tag'+(c.lead==='Referral'?' ok':'')+'">'+esc(c.lead)+'</span>';
+
+function card(c,kind){
+ const t=today();const od=c.next?diff(c.next,t):null;const st=isStuck(c);const dn=DONE.includes(c.stage);
+ const tags=[];
+ if(od>0&&!dn)tags.push('<span class="tag r">'+ic('alert')+'Overdue '+pl(od,'day')+'</span>');
+ else if(od===0)tags.push('<span class="tag">'+ic('cal')+'Due today</span>');
+ else if(c.next)tags.push('<span class="tag">'+ic('cal')+esc(fmt(c.next))+' · '+esc(nice(c.next))+'</span>');
+ if(!c.next&&!dn)tags.push('<span class="tag r">'+ic('cal')+'No follow-up date</span>');
+ if(st.stuck&&!dn)tags.push('<span class="tag r">'+pl(st.days,'day')+' in stage</span>');
+ if(st.m.length)tags.push('<span class="tag r">'+ic('doc')+pl(st.m.length,'doc')+' missing</span>');
+ if(c.ctos){const n=ckCount(evalCk(c.ctos));if(n.r)tags.push('<span class="tag r">'+ic('alert')+'CTOS '+pl(n.r,'red flag')+'</span>');else if(n.done)tags.push('<span class="tag'+(n.a?'':' ok')+'">CTOS '+(n.a?pl(n.a,'amber flag'):'clear')+'</span>')}
+ if(c.sample)tags.push('<span class="tag">Sample</span>');
+ const wa=c.phone?String(c.phone).replace(/\D/g,''):'';
+ const nx=FLOW.indexOf(c.stage);const next=nx>=0&&nx<FLOW.length-1?FLOW[nx+1]:null;
+ return '<article class="card'+(od>0&&!dn?' over':'')+'">'
+ +'<div class="ch"><div class="av">'+esc(initials(c.name))+'</div><div><h3>'+esc(c.name)+'</h3><div class="p">'+esc(c.product)+(c.work==='Singapore workers'?' · SG worker':'')+(hasPlat(c.lead)&&c.src?' · '+esc(c.src):'')+'</div></div><div class="amt">'+leadTag(c)+'</div></div>'
+ +'<div>'+steps(c)+'<div class="stl" style="margin-top:5px"><span>Stage</span><b>'+esc(c.stage)+'</b></div></div>'
+ +'<div class="tags">'+tags.join('')+'</div>'
+ +(st.m.length?'<div class="note">Missing: '+esc(st.m.join(', '))+'</div>':noteLine(c))
+ +'<div class="acts">'
+ +(kind!=='week'?'<button class="go" data-c="'+esc(c.id)+'" data-n="7">'+ic('check')+'Contacted · +7 days</button><button data-c="'+esc(c.id)+'" data-n="1">Tomorrow</button><button data-c="'+esc(c.id)+'" data-n="3">+3d</button>':'')
+ +(next?'<button data-adv="'+esc(c.id)+'" title="Move to '+esc(next)+'">'+ic('arrow')+esc(next)+'</button>':'')
+ +(wa?'<a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">'+ic('chat')+'WhatsApp</a>':'')
+ +'<button data-e="'+esc(c.id)+'">Open</button></div></article>';
+}
+const emptyBox=(t,btn)=>'<div class="empty">'+t+(btn?'<br><button class="pri" data-add>'+ic('plus')+' New client</button> <button data-sample>Add sample clients</button>':'')+'</div>';
+
+function render(){
+ if(mode==='wait')return;
+ const t=today();const A=active();const all=Object.values(C);
+ const over=A.filter(c=>c.next&&c.next<t).sort((a,b)=>a.next<b.next?-1:a.next>b.next?1:0);
+ const due=A.filter(c=>c.next===t);
+ const none=A.filter(c=>!c.next);
+ const todayL=[...over,...due,...none];
+ const ids=new Set(todayL.map(c=>c.id));
+ const doneT=A.filter(c=>c.last===t&&!ids.has(c.id)).length;
+ const tot=todayL.length+doneT;
+ $('ringArc').setAttribute('stroke-dasharray',(tot?doneT/tot*100:0)+' 100');$('ringArc').style.opacity=doneT?1:0;
+ $('ringN').textContent=doneT+'/'+tot;
+ $('heroT').textContent=!all.length?'Let\'s get started':todayL.length?pl(todayL.length,'client')+' to contact':'All follow-ups done for today';
+ $('heroP').textContent=!all.length?'Add your first client and the system will plan your daily follow-ups.':over.length?over.length+' overdue. The longest is '+over[0].name+' ('+pl(diff(over[0].next,t),'day')+').':todayL.length?'Nothing overdue. Keep the rhythm.':'Spend the time on content or new enquiries.';
+ const allStuck=A.filter(c=>{const s=isStuck(c);return s.stuck||s.m.length});
+ $('kOver').textContent=over.length;$('kStuck').textContent=allStuck.length;$('kAct').textContent=A.length;
+ const nt=$('nToday');nt.hidden=!todayL.length;nt.textContent=todayL.length;
+ const foc=[...over,...due].slice(0,3);
+ $('focusList').innerHTML=foc.length?foc.map(c=>{const d=diff(c.next,t);return '<div class="fi" data-e="'+esc(c.id)+'"><div class="av">'+esc(initials(c.name))+'</div><div><b>'+esc(c.name)+'</b><div class="why">'+(d>0?'Overdue '+pl(d,'day'):'Due today')+' · '+esc(c.stage)+(DOCSTAGE.includes(c.stage)&&missing(c).length?' · docs missing':'')+'</div></div><div class="amt">'+leadTag(c)+'</div></div>'}).join(''):'<p class="sub" style="margin:10px 0 0">No clients overdue or due today.</p>';
+ $('todayCnt').textContent=todayL.length?pl(todayL.length,'client'):'';
+ $('todayList').innerHTML=!all.length?emptyBox('No clients yet. Add your first one, or try the sample clients.',true):todayL.length?todayL.map(c=>card(c)).join(''):emptyBox('All of today\'s follow-ups are done.');
+ const stuck=allStuck.filter(c=>!ids.has(c.id));
+ $('stuckSub').textContent='In one stage for '+set.stuck+'+ days, or missing documents at Collecting docs / Assessment. Clients already in today\'s list are not repeated.';
+ $('stuckList').innerHTML=stuck.length?stuck.map(c=>card(c)).join(''):emptyBox('No stuck cases.');
+ const week=A.filter(c=>c.next&&c.next>t&&c.next<=addDays(t,7)).sort((a,b)=>a.next<b.next?-1:1);
+ $('weekList').innerHTML=week.length?week.map(c=>card(c,'week')).join(''):emptyBox('No follow-ups scheduled in the next 7 days.');
+
+ const per=STAGES.map(s=>({s,L:all.filter(c=>c.stage===s).sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1)}));
+ const mx=Math.max(1,...per.map(p=>p.L.length));
+ $('board').innerHTML=per.map(p=>'<div class="col"><header><b>'+p.s+'</b><span>'+p.L.length+'</span></header><div class="lvl"><i style="width:'+(p.L.length/mx*100)+'%"></i></div>'
+  +(p.L.length?p.L.slice(0,40).map(c=>'<button class="mini'+(c.next&&c.next<t&&!DONE.includes(c.stage)?' over':'')+'" data-e="'+esc(c.id)+'"><b>'+esc(c.name)+'</b><small>'+esc(c.product)+' · '+esc(c.lead)+(c.stageSince?' · '+pl(diff(c.stageSince,t),'day'):'')+'</small></button>').join(''):'<div class="none">—</div>')+'</div>').join('');
+ const inBank=per[3].L.length+per[4].L.length;
+ $('pAct').textContent=A.length;$('pBank').textContent=inBank;
+ const mo=t.slice(0,7);$('pMonth').textContent=all.filter(c=>c.stage==='Disbursed'&&(c.stageSince||'').startsWith(mo)).length;
+ $('pipeTitle').textContent=A.length?A.length+' active, '+inBank+' at the bank':'Pipeline';
+
+ const q=$('q').value.trim().toLowerCase(),fs=$('fStage').value,fp=$('fProd').value,fl=$('fLead').value;
+ const L=all.filter(c=>(!fs||c.stage===fs)&&(!fp||c.product===fp)&&(!fl||c.lead===fl)&&(!q||[c.name,c.phone,c.post,...logOf(c).map(n=>n.text)].join(' ').toLowerCase().includes(q))).sort((a,b)=>(a.next||'9')<(b.next||'9')?-1:1);
+ $('cliTitle').textContent='All clients ('+all.length+')';
+ $('tbody').innerHTML=L.length?L.map(c=>{const dl=docList(c.work);const h=dl.filter(d=>(c.docs||{})[d]).length;return '<tr class="click" data-e="'+esc(c.id)+'"><td><div class="nm"><div class="av">'+esc(initials(c.name))+'</div><b>'+esc(c.name)+'</b></div></td><td>'+esc(c.product)+'</td><td>'+esc(c.lead)+(hasPlat(c.lead)&&c.src?' · '+esc(c.src):'')+'</td><td>'+esc(c.stage)+'</td><td class="n">'+h+'/'+dl.length+'</td><td'+(c.next&&c.next<t&&!DONE.includes(c.stage)?' class="red"':'')+'>'+esc(c.next?fmt(c.next)+' · '+nice(c.next):'')+'</td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">No matching clients.</div></td></tr>';
+
+ const adv=c=>['Submitted','Approved','Disbursed'].includes(c.stage);
+ const rows=(groups)=>{const mx=Math.max(1,...groups.map(x=>x.n));return groups.map(x=>'<div class="srow"><b>'+esc(x.s)+'</b><div class="sbar"><i style="width:'+(x.n/mx*100)+'%"></i><i class="a" style="width:'+(x.a/mx*100)+'%"></i></div><div class="v"><b>'+x.n+'</b> client'+(x.n===1?'':'s')+' · <b>'+x.a+'</b> submitted+ · '+Math.round(x.a/x.n*100)+'% · <b>'+x.d+'</b> disbursed</div></div>').join('')};
+ const grp=(L,key,keys)=>keys.map(s=>{const G=L.filter(c=>key(c)===s);return {s,n:G.length,a:G.filter(adv).length,d:G.filter(c=>c.stage==='Disbursed').length}}).filter(x=>x.n).sort((a,b)=>b.a-a.a||b.n-a.n);
+ const lg=grp(all,c=>c.lead,LEADS);
+ $('leadRows').innerHTML=lg.length?rows(lg):'<div class="empty">Add clients to see which lead source converts.</div>';
+ const best=lg.filter(x=>x.a).sort((a,b)=>b.a/b.n-a.a/a.n)[0];$('srcTitle').textContent=best?best.s+' converts best ('+Math.round(best.a/best.n*100)+'%)':'Which lead source converts';
+ const pf=l=>{const G=all.filter(c=>c.lead===l);const ks=[...new Set([...PLAT[l],...G.map(c=>c.src||'Others')])];return grp(G,c=>c.src||'Others',ks)};
+ const ng=pf('Normal Lead'),mg=pf('Marketing Lead');
+ $('nRows').innerHTML=ng.length?rows(ng):'<div class="empty">Set the platform on Normal Leads to see where they come from.</div>';
+ $('srcRows').innerHTML=mg.length?rows(mg):'<div class="empty">Set the platform on Marketing Leads to see which one brings clients.</div>';
+}
+
+const VIEWS=['today','pipeline','clients','sources','ctos','settings'];
+function route(){const h=(location.hash||'#today').slice(1);const v=VIEWS.includes(h)?h:'today';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('[data-t]').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+const opts=(L,first)=>(first?'<option value="">'+first+'</option>':'')+L.map(x=>'<option>'+esc(x)+'</option>').join('');
+$('fP').innerHTML=opts(PRODS);
+$('fStage').innerHTML=opts(STAGES,'All stages');$('fProd').innerHTML=opts(PRODS,'All products');$('fLead').innerHTML=opts(LEADS,'All lead sources');
+const seg=(el,L,attr)=>$(el).innerHTML=L.map(s=>'<button type="button" data-'+attr+'="'+s+'" aria-pressed="false">'+s+'</button>').join('');
+seg('fS',STAGES,'st');seg('fL',LEADS,'ld');seg('fW',WORK,'wk');
+let editId=null,docState={},curStage='Enquiry',curLead='Normal Lead',curWork='Malaysia workers';
+function setWork(w){curWork=WORK.includes(w)?w:'Malaysia workers';$('fW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wk===curWork));drawDocs()}
+$('fW').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b)setWork(b.dataset.wk)});
+function setStage(s){curStage=s;$('fS').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===s))}
+function setLead(s,keep){const v=keep!=null?keep:$('fSrc').value;curLead=s;$('fL').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ld===s));$('mktBox').style.display=hasPlat(s)?'':'none';if(hasPlat(s)){const L=PLAT[s].slice();if(v&&!L.includes(v))L.push(v);$('fSrc').innerHTML=opts(L,'—');$('fSrc').value=PLAT[s].includes(v)||keep!=null?v:''}}
+$('fS').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)setStage(b.dataset.st)});
+$('fL').addEventListener('click',e=>{const b=e.target.closest('[data-ld]');if(b)setLead(b.dataset.ld)});
+function docProg(){const L=docList(curWork);const h=L.filter(d=>docState[d]).length;$('docCnt').textContent=h+' / '+L.length;$('docBar').style.width=(L.length?h/L.length*100:0)+'%'}
+function drawDocs(){$('fDocs').innerHTML=docList(curWork).map(d=>'<label><input type="checkbox" data-d="'+esc(d)+'"'+(docState[d]?' checked':'')+'>'+esc(d)+'</label>').join('');docProg()}
+$('fDocs').addEventListener('change',e=>{const d=e.target.dataset.d;if(d!=null){docState[d]=e.target.checked;docProg()}});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.preventDefault();$('fNext').value=addDays(today(),+b.dataset.q)}});
+$('fName').addEventListener('input',()=>$('dAv').textContent=$('fName').value.trim()?initials($('fName').value):'+');
+
+/* CTOS / CCRIS check: traffic lights */
+const rm=n=>'RM'+Math.round(n).toLocaleString('en-MY');
+const emp=v=>v===''||v==null;
+function utilOf(k){if(!k)return null;const bal=(k.bal||[]).filter(x=>!emp(x)).map(Number);const lim=+k.lim;if(!(lim>0)||!bal.length)return null;const avg=bal.reduce((a,b)=>a+b,0)/bal.length;return {u:avg/lim*100,avg,lim,n:bal.length}}
+function evalCk(k){k=k||{};const R=[];
+ const yn=(l,v,bad)=>R.push([l,v==='yes'?'r':v==='no'?'g':'n',v==='yes'?bad:v==='no'?'None':'Not checked']);
+ const L=k.late;R.push(['Late payment',emp(L)?'n':L==='0'?'g':L==='1'?'a':'r',emp(L)?'Not checked':L==='0'?'No late payment':L==='3'?'3+ months in arrears':L+(L==='1'?' month':' months')+' in arrears']);
+ const CU='Card utilisation (6-mo avg)';const uo=utilOf(k);
+ if(!emp(k.util)){const u=+k.util;R.push([CU,u>set.util?'r':u>=Math.min(50,set.util)?'a':'g',(Math.round(u*10)/10)+'% (from CTOS)'])}
+ else if(uo)R.push([CU,uo.u>set.util?'r':uo.u>=Math.min(50,set.util)?'a':'g',Math.round(uo.u)+'%']);
+ else R.push([CU,'n','Not checked']);
+ yn('SAA',k.saa,'Special Attention Account');
+ yn('Trade reference',k.trade,'Listed');
+ yn('Legal case',k.legal,'Has legal case');
+ const a=k.apps;R.push(['Credit applications (12 mo)',emp(a)?'n':+a>set.apps?'r':'g',emp(a)?'Not checked':pl(+a,'application')]);
+ return R}
+function ckCount(R){return {r:R.filter(x=>x[1]==='r').length,a:R.filter(x=>x[1]==='a').length,done:R.filter(x=>x[1]!=='n').length}}
+const LIGHT={g:'🟢',a:'🟡',r:'🔴',n:'⚪'};
+const ckVerdict=n=>!n.done?'Not checked':n.r?pl(n.r,'red flag'):n.a?pl(n.a,'amber flag'):'All clear';
+const rowHtml=x=>'<div class="ckr '+x[1]+'"><i class="dot"></i><b>'+esc(x[0])+'</b><span>'+esc(x[2])+'</span></div>';
+let ckShown=null;
+function drawCk(k,ai){ckShown=k?{k,ai}:null;const has=!!k;$('ckNone').hidden=has;$('ckOut').hidden=!has;$('ckCopy').parentElement.hidden=!has;
+ if(!has){$('ckSum').textContent='Not checked';$('ckSum').style.color='var(--mut)';$('ckOut').innerHTML='';$('ckAi').innerHTML='';return}
+ const R=evalCk(k);const n=ckCount(R);
+ $('ckOut').innerHTML=R.map(rowHtml).join('');
+ $('ckSum').textContent=ckVerdict(n)+(k.date&&n.done?' · checked '+fmt(k.date):'');
+ $('ckSum').style.color=n.r?'var(--red)':n.done&&!n.a?'var(--ok)':'var(--mut)';
+ $('ckAi').innerHTML=ai?'<div style="margin-top:12px">'+(ai.verdict?'<p style="margin:6px 0">'+esc(ai.verdict)+'</p>':'')+aiHtml(ai,k)+'</div>':''}
+$('ckCopy').onclick=async()=>{if(!ckShown)return;try{await navigator.clipboard.writeText(ctText($('fName').value.trim(),evalCk(ckShown.k),ckShown.ai));toast('CTOS summary copied')}catch(e){toast('Couldn\'t copy automatically.')}};
+
+/* Notes log */
+const DAY=864e5;
+const logOf=c=>Array.isArray(c&&c.log)?c.log:(c&&c.notes?[{id:'n0',t:0,text:String(c.notes)}]:[]);
+const when=t=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'Earlier note';
+const canEdit=n=>!!n.t&&Date.now()-n.t<DAY;
+let noteState=[],noteEdit=null;
+function noteLine(c){const n=logOf(c)[0];return n?'<div class="note"><b style="font-weight:600">'+esc(when(n.t))+'</b> · '+esc(String(n.text).slice(0,120))+'</div>':''}
+function drawNotes(){$('nLog').innerHTML=noteState.length?noteState.map(n=>{const ed=canEdit(n);const left=ed?Math.max(1,Math.ceil((DAY-(Date.now()-n.t))/36e5)):0;
+ return '<div class="ni"><div class="nh"><span>'+esc(when(n.t))+(n.e?' · edited':'')+(ed?' · editable for '+left+'h':'')+'</span>'+(ed&&noteEdit!==n.id?'<button type="button" data-ne="'+esc(n.id)+'">Edit</button><button type="button" class="del" data-nd="'+esc(n.id)+'">Delete</button>':'')+'</div>'
+ +(noteEdit===n.id?'<textarea id="nEditT" rows="3" aria-label="Edit note">'+esc(n.text)+'</textarea><div class="row" style="margin:6px 0 0"><button type="button" class="pri" data-ns="'+esc(n.id)+'">Save edit</button><button type="button" data-nc="1">Cancel</button></div>':'<p>'+esc(n.text)+'</p>')+'</div>'}).join(''):'<p class="sub" style="margin:0">No notes yet.</p>'}
+function addNote(){const v=$('fNotes').value.trim();if(!v)return false;noteState.unshift({id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),text:v});$('fNotes').value='';drawNotes();return true}
+function applyEdit(){if(!noteEdit)return;const n=noteState.find(x=>x.id===noteEdit);const v=$('nEditT')?$('nEditT').value.trim():'';if(n&&v&&canEdit(n)&&v!==n.text){n.text=v;n.e=Date.now()}noteEdit=null}
+$('nAdd').onclick=addNote;
+$('nLog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ne){applyEdit();noteEdit=d.ne;drawNotes();const t=$('nEditT');if(t)t.focus();return}
+ if(d.nd){const n=noteState.find(x=>x.id===d.nd);if(n&&canEdit(n)){noteState=noteState.filter(x=>x!==n);drawNotes()}return}
+ if(d.ns){applyEdit();drawNotes();return}
+ if(d.nc){noteEdit=null;drawNotes()}});
+
+let ckFiles=[],ckPending=null;
+function openForm(id){
+ editId=id||null;const c=id?C[id]:{product:'BCS',stage:'Enquiry',lead:'Normal Lead',src:'',next:addDays(today(),7)};
+ docState={...(c.docs||{})};
+ $('dlgT').textContent=id?c.name:'New client';$('dAv').textContent=id?initials(c.name):'+';$('delBtn').style.visibility=id?'visible':'hidden';
+ setLead(c.lead||'Normal Lead',c.src||'');$('fPost').value=c.post||'';
+ $('fName').value=c.name||'';$('fPhone').value=c.phone||'';$('fP').value=c.product||'BCS';setWork(c.work);setStage(c.stage||'Enquiry');
+ $('fNext').value=c.next||'';$('fLast').value=c.last||'';$('fNotes').value='';noteEdit=null;noteState=logOf(c).map(n=>({...n})).sort((a,b)=>b.t-a.t);drawNotes();
+ drawCk(c.ctos||null,c.ctosAi||null);
+ ckFiles=[];ckPending=null;$('ckFile').value='';$('ckFn').textContent='Choose CTOS report (PDF)';$('ckRun').disabled=true;$('ckMsg').textContent='';
+ $('ov').classList.add('on');$('ov').scrollTop=0;
+}
+const close=()=>{$('ov').classList.remove('on');editId=null};
+$('xBtn').onclick=close;$('cancelBtn').onclick=close;
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))close()});
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ if(!$('fName').value.trim()){$('fName').focus();toast('Please enter the client\'s name.');return}
+ applyEdit();addNote();
+ const old=editId?C[editId]:null;const stage=curStage;const mkt=hasPlat(curLead);
+ const docs={};docList(curWork).forEach(d=>{if(docState[d])docs[d]=true});
+ const c={...(old||{}),id:old?old.id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  work:curWork,name:$('fName').value.trim(),phone:$('fPhone').value.trim(),product:$('fP').value,stage,lead:curLead,
+  src:mkt?$('fSrc').value:'',post:mkt?$('fPost').value.trim():'',
+  stageSince:old&&old.stage===stage?old.stageSince:today(),
+  next:$('fNext').value,last:$('fLast').value,log:noteState.map(n=>({...n})),notes:noteState[0]?noteState[0].text:'',docs,created:old?old.created:today()};
+ if(ckPending){c.ctos=ckPending.k;c.ctosAi=ckPending.ai;ckPending=null}
+ close();save(c);toast(old?'Updated '+c.name:'Added '+c.name,old?{...old}:null,c.id);
+});
+$('delBtn').onclick=()=>{const c=C[editId];if(!c)return;close();remove(c.id);toast('Deleted '+c.name,{...c})};
+
+let undo=null,tt;
+function toast(msg,prev,newId){$('toastT').textContent=msg;undo={prev,newId};$('toastU').style.display=prev||newId?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),6000)}
+$('toastU').onclick=()=>{$('toast').classList.remove('on');if(!undo)return;if(undo.prev)save(undo.prev);else if(undo.newId)remove(undo.newId);undo=null};
+
+document.addEventListener('click',e=>{
+ const n=e.target.closest('[data-n]');if(n){const c=C[n.dataset.c];if(!c)return;const prev={...c};const t=today();const nx=addDays(t,+n.dataset.n);save({...c,last:t,next:nx});toast(c.name+' contacted · next '+fmt(nx),prev);return}
+ const a=e.target.closest('[data-adv]');if(a){const c=C[a.dataset.adv];if(!c)return;const i=FLOW.indexOf(c.stage);if(i<0||i>=FLOW.length-1)return;const prev={...c};save({...c,stage:FLOW[i+1],stageSince:today()});toast(c.name+' → '+FLOW[i+1],prev);return}
+ if(e.target.closest('[data-add]')){openForm();return}
+ if(e.target.closest('[data-sample]')){addSamples();return}
+ const ed=e.target.closest('[data-e]');if(ed)openForm(ed.dataset.e);
+});
+['q','fStage','fProd','fLead'].forEach(id=>$(id).addEventListener('input',render));
+
+/* Settings & backup */
+$('sStuck').value=set.stuck;
+$('sStuck').addEventListener('change',()=>{set.stuck=Math.max(1,+$('sStuck').value||7);ls.set('ysc_set',set);render()});
+$('sUtil').value=set.util;$('sApps').value=set.apps;
+$('sUtil').addEventListener('change',()=>{const v=parseInt($('sUtil').value);set.util=isNaN(v)?80:Math.min(100,Math.max(1,v));$('sUtil').value=set.util;ls.set('ysc_set',set);render()});
+$('sApps').addEventListener('change',()=>{const v=parseInt($('sApps').value);set.apps=isNaN(v)?3:Math.max(0,v);$('sApps').value=set.apps;ls.set('ysc_set',set);render()});
+const backupText=()=>JSON.stringify(Object.values(C),null,1);
+$('dlJson').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='client-manager-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Backup downloaded: '+pl(Object.keys(C).length,'client'))};
+$('copyJson').onclick=async()=>{try{await navigator.clipboard.writeText(backupText());toast('Copied '+pl(Object.keys(C).length,'client'))}catch(e){$('importTxt').value=backupText();toast('Couldn\'t copy automatically. The data is in the box below.')}};
+async function importText(s){try{const L=JSON.parse(s);if(!Array.isArray(L))throw 0;let n=0;for(const c of L){if(c&&c.id&&c.name){C[c.id]=norm(c);n++}}persist();render();toast('Imported '+pl(n,'client'));return true}catch(e){toast('Import failed: not a valid backup');return false}}
+$('importBtn').onclick=async()=>{if(await importText($('importTxt').value))$('importTxt').value=''};
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)await importText(await f.text());e.target.value=''});
+async function addSamples(){const t=today();const S=[
+ {name:'Ahmad Firdaus',product:'SME Loan',stage:'Collecting docs',lead:'Marketing Lead',src:'Douyin',next:addDays(t,-2),stageSince:addDays(t,-9),docs:{'IC copy':true},notes:'Opening a second restaurant branch',ctos:{late:'1',apps:'5',saa:'no',trade:'no',legal:'no',util:'86',date:t}},
+ {name:'Lim Mei Ling',product:'BCS',stage:'Assessment',lead:'Normal Lead',src:'Xiaohongshu',next:t,stageSince:addDays(t,-3),docs:{'IC copy':true,'6-month payslips':true,'EPF statement':true},ctos:{late:'0',apps:'1',saa:'no',trade:'no',legal:'no',util:'21',date:t}},
+ {name:'Rajesh Kumar',product:'Cashout Property',stage:'Submitted',lead:'Referral',next:addDays(t,2),stageSince:addDays(t,-12),docs:{'IC copy':true,'6-month payslips':true,'EPF statement':true,'6-month bank statements':true,'CTOS report':true},notes:'Referred by Nurul'},
+ {name:'Tan Wei Jie',product:'Personal Loan',stage:'Enquiry',lead:'Normal Lead',src:'Facebook',next:'',stageSince:t},
+ {name:'Nurul Aina',product:'BCS',stage:'Disbursed',lead:'Marketing Lead',src:'Telegram',next:'',stageSince:t}
+ ];for(const [i,s] of S.entries())C['sample'+i]={id:'sample'+i,sample:true,phone:'',src:'',post:'',notes:'',last:'',created:t,docs:{},...s};persist();render();toast('Added 5 sample clients')}
+$('sampleBtn').onclick=addSamples;
+$('clearSample').onclick=()=>{const L=Object.values(C).filter(c=>c.sample);L.forEach(c=>delete C[c.id]);persist();render();toast('Removed '+pl(L.length,'sample client'))};
+
+/* CTOS report: read the PDF on this device, then apply fixed rules (ctos-rules.js) */
+// pdf.js (Mozilla, Apache-2.0) ships inside the app in lib/, so reading works offline too
+let pdfReady=null,pdfjsLib=null;
+function loadPdf(){if(!pdfReady)pdfReady=import('./lib/pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.mjs',location.href).href;pdfjsLib=m}).catch(e=>{pdfReady=null;throw new Error('Could not load the PDF reader. Reload the app and try again.')});return pdfReady}
+// Same layout as ys-client-manager/src/pdf.js: one line per row, cells joined with " | "
+async function readPdf(file){await loadPdf();const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,disableFontFace:true}).promise;const pages=[];
+ for(let i=1;i<=Math.min(pdf.numPages,60);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();const rows=[];
+  for(const it of tc.items){if(!it.str||!it.str.trim())continue;const x=it.transform[4],y=it.transform[5];let row=rows.find(r=>Math.abs(r.y-y)<2.5);if(!row){row={y,items:[]};rows.push(row)}if(row.items.some(o=>o.s===it.str&&Math.abs(o.x-x)<0.5))continue;row.items.push({x,w:it.width||0,s:it.str})}
+  rows.sort((a,b)=>b.y-a.y);
+  pages.push(rows.map(r=>{r.items.sort((a,b)=>a.x-b.x);let line='',end=null,start=null;for(const it of r.items){if(end!==null&&it.x>=start-0.5&&it.x+it.w<=end+0.5)continue;if(end!==null){const gap=it.x-end;line+=gap>12?' | ':gap>1.5?' ':''}line+=it.s;start=it.x;end=it.x+it.w}return line.replace(/\s+/g,' ').trim()}).filter(Boolean).join('\n'));
+  pg.cleanup()}
+ const text=pages.map((p,i)=>'=== Page '+(i+1)+' ===\n'+p).join('\n\n');
+ return {text,thin:text.replace(/=== Page \d+ ===|\s/g,'').length<100*pages.length}}
+async function analyseFiles(files,msg){
+ try{
+  if(!files[0]||files[0].type!=='application/pdf'){msg('Choose the CTOS report as a PDF file.');return null}
+  msg('Reading the PDF…');const r=await readPdf(files[0]);
+  if(r.thin){msg('This PDF looks scanned (a picture), so it can\'t be read. Use the original PDF downloaded from CTOS.');return null}
+  const out=window.ctosRules(r.text,{util:set.util,apps:set.apps});
+  if(!out.found){msg('Nothing could be read from this file. Is it a CTOS report?');return null}
+  return out;
+ }catch(e){msg('Could not read the report'+(e&&e.message?': '+e.message:'.'));return null}}
+const numS=v=>{const n=parseFloat(String(v??'').replace(/[^\d.]/g,''));return isNaN(n)?'':String(n)};
+const arrS=v=>Array.isArray(v)?v.filter(x=>x!=null&&x!=='').map(String):v?[String(v)]:[];
+const enumS=(v,L)=>L.includes(String(v??'').toLowerCase())?String(v).toLowerCase():'';
+function parseCt(r){r=r||{};const lv=parseInt(r.late);
+ const cards=(Array.isArray(r.cards)?r.cards:[]).filter(c=>c&&typeof c==='object').slice(0,15).map(c=>({bank:String(c.bank||'Card'),limit:numS(c.limit),out:numS(c.outstanding),late:numS(c.late),past:String(c.past_late||'')}));
+ {const mg={};cards.forEach(c=>{const key=(c.bank.toLowerCase().replace(/[^a-z0-9]/g,'')||c.bank)+'|'+c.limit;const m=mg[key];if(!m){mg[key]={...c};return}
+  m.out=m.out===''&&c.out===''?'':String((+m.out||0)+(+c.out||0));
+  m.late=m.late===''&&c.late===''?'':String(Math.max(+m.late||0,+c.late||0));m.past=[m.past,c.past].filter(Boolean).join('; ')});
+  cards.splice(0,cards.length,...Object.values(mg))}
+ const pls=(Array.isArray(r.pl)?r.pl:[]).filter(c=>c&&typeof c==='object').slice(0,15).map(c=>({bank:String(c.bank||'Personal loan'),inst:numS(c.instalment),out:numS(c.outstanding),late:numS(c.late)}));
+ return {k:{late:isNaN(lv)?'':String(Math.min(3,Math.max(0,lv))),apps:numS(r.apps),saa:enumS(r.saa,['yes','no']),trade:enumS(r.trade,['yes','no']),legal:enumS(r.legal,['yes','no']),util:numS(r.util),date:today()},
+  ai:{name:r.name?String(r.name).trim():'',verdict:String(r.verdict||''),cards,pl:pls,summary:arrS(r.summary).slice(0,4),other:arrS(r.other_flags).slice(0,3),missing:arrS(r.missing),late:String(r.late_detail||''),trade:String(r.trade_detail||''),legal:String(r.legal_detail||''),date:today()}}}
+function cardsHtml(ai,k){const L=ai.cards||[];const u=k&&!emp(k.util)?{u:+k.util,rep:1}:utilOf(k);if(!L.length&&!u)return '';const m=v=>emp(v)?'–':rm(+v);
+ const tot=(f)=>L.reduce((a,c)=>a+(+c[f]||0),0);
+ return '<h3 class="aih">Credit cards</h3>'
+ +(L.length?'<div class="scroll"><table><thead><tr><th>Card</th><th class="n">Limit</th><th class="n">Outstanding</th><th class="n">Min. pay (5%)</th><th class="n">Late (latest)</th></tr></thead><tbody>'
+  +L.map(c=>'<tr><td>'+esc(c.bank)+'</td><td class="n">'+esc(m(c.limit))+'</td><td class="n">'+esc(m(c.out))+'</td><td class="n">'+esc(emp(c.out)?'–':rm(+c.out*0.05))+'</td><td class="n'+(+c.late>0?' red':'')+'">'+(emp(c.late)?'–':+c.late>0?esc(c.late)+' mo':'0')+'</td></tr>').join('')
+  +(L.length>1?'<tr><td><b>Total</b></td><td class="n"><b>'+esc(rm(tot('limit')))+'</b></td><td class="n"><b>'+esc(rm(tot('out')))+'</b></td><td class="n"><b>'+esc(rm(tot('out')*0.05))+'</b></td><td></td></tr>':'')
+  +'</tbody></table></div>':'')
+ +(L.some(c=>c.past)?'<p class="sub" style="margin:8px 0 0;font-size:13.5px">Late before: '+L.filter(c=>c.past).map(c=>esc(c.bank)+' – '+esc(c.past)).join('; ')+'</p>':'')
+ +(u?'<p class="util">Average utilisation'+(u.rep?' (last 6 months, from CTOS)':'')+': <b class="'+(u.u>set.util?'red':u.u>=Math.min(50,set.util)?'amb':'')+'">'+Math.round(u.u)+'%</b></p>':'')}
+const lateTd=v=>'<td class="n'+(+v>0?' red':'')+'">'+(emp(v)?'–':+v>0?esc(v)+' mo':'0')+'</td>';
+function plHtml(ai){const L=ai.pl||[];if(!L.length)return '';const m=v=>emp(v)?'–':rm(+v);const ti=L.reduce((a,c)=>a+(+c.inst||0),0);
+ return '<h3 class="aih">Personal loans (PELNFNCE)</h3><div class="scroll"><table><thead><tr><th>Bank</th><th class="n">Outstanding</th><th class="n">Monthly instalment</th><th class="n">Late</th></tr></thead><tbody>'
+ +L.map(c=>'<tr><td>'+esc(c.bank)+'</td><td class="n">'+esc(m(c.out))+'</td><td class="n">'+esc(m(c.inst))+'</td>'+lateTd(c.late)+'</tr>').join('')
+ +(L.length>1?'<tr><td><b>Total</b></td><td></td><td class="n"><b>'+esc(rm(ti))+'</b></td><td></td></tr>':'')+'</tbody></table></div>'}
+function commitHtml(ai){const p=(ai.pl||[]).reduce((a,c)=>a+(+c.inst||0),0);const mn=(ai.cards||[]).reduce((a,c)=>a+(+c.out||0)*0.05,0);if(!p&&!mn)return '';
+ return '<p class="util">Monthly commitment (personal loans + card min. pay): <b>'+esc(rm(p+mn))+'</b></p>'}
+function aiHtml(ai,k){if(!ai)return '';const S=ai.summary||[],O=ai.other||[],M=ai.missing||[];k=k||{};
+ const det=[['Late payment',['1','2','3'].includes(k.late)?ai.late:''],['Trade reference',k.trade==='yes'?ai.trade:''],['Legal case',k.legal==='yes'?ai.legal:'']].filter(x=>x[1]);
+ return cardsHtml(ai,k)+plHtml(ai)+commitHtml(ai)
+ +(S.length||det.length||O.length?'<h3 class="aih">Watch out</h3>':'')
+ +(S.length?'<ul>'+S.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')
+ +(det.length?'<div class="note" style="margin:10px 0">'+det.map(x=>'<b>'+esc(x[0])+':</b> '+esc(x[1])).join('<br>')+'</div>':'')
+ +(O.length?'<div class="tags" style="margin:10px 0">'+O.map(s=>'<span class="tag r">'+esc(s)+'</span>').join('')+'</div>':'')
+ +(M.length?'<p class="sub" style="margin:10px 0 0;font-size:13px">Not found in the report: '+esc(M.join(', '))+'</p>':'')}
+const ctText=(name,R,ai)=>'CTOS / CCRIS summary · '+(name||'Client')+(ai&&ai.verdict?'\n'+ai.verdict:'')+'\n\n'+R.map(x=>LIGHT[x[1]]+' '+x[0]+': '+x[2]).join('\n')+(ai&&(ai.cards||[]).length?'\n\nCredit cards:\n'+ai.cards.map(c=>'• '+c.bank+': limit '+(c.limit?rm(+c.limit):'–')+' · owe '+(c.out?rm(+c.out):'–')+' · min '+(c.out?rm(+c.out*0.05):'–')+' · late now '+(c.late||'0')+(c.past?' (before: '+c.past+')':'')).join('\n'):'')+(ai&&(ai.pl||[]).length?'\n\nPersonal loans:\n'+ai.pl.map(c=>'• '+c.bank+': instalment '+(c.inst?rm(+c.inst):'–')+'/month · late '+(c.late||'0')).join('\n'):'')+(ai&&(ai.summary||[]).length?'\n\nWatch out:\n'+ai.summary.map(s=>'• '+s).join('\n'):'');
+function dropZone(el,pick){['dragover','dragenter'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.add('on')}));['dragleave','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();el.classList.remove('on')}));el.addEventListener('drop',e=>pick([...e.dataTransfer.files]))}
+const pdfOnly=F=>F.filter(f=>f.type==='application/pdf').slice(0,1);
+let ctFiles=[],ctRes=null;
+function pickCt(F){ctFiles=pdfOnly(F);$('ctFn').textContent=ctFiles.length?ctFiles[0].name:'Choose CTOS report (PDF)';$('ctGo').disabled=!ctFiles.length;$('ctMsg').textContent=F.length&&!ctFiles.length?'Please choose a PDF file.':''}
+$('ctFile').addEventListener('change',e=>pickCt([...e.target.files]));dropZone($('ctDrop'),pickCt);
+function showCt(r){ctRes=parseCt(r);const R=evalCk(ctRes.k);const n=ckCount(R);
+ $('ctVerdict').textContent=ckVerdict(n);$('ctVerdict').style.color=n.r?'var(--red)':n.done&&!n.a?'var(--ok)':'';
+ $('ctWho').textContent=(ctRes.ai.name?ctRes.ai.name+' · ':'')+'analysed '+fmt(today());
+ $('ctLine').textContent=ctRes.ai.verdict;$('ctRows').innerHTML=R.map(rowHtml).join('');$('ctSum').innerHTML=aiHtml(ctRes.ai,ctRes.k)||'<p class="sub">No details found.</p>';
+ const nm=ctRes.ai.name.toLowerCase();const L=Object.values(C).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ const m=nm.length>2&&L.find(c=>{const x=String(c.name||'').toLowerCase();return x.length>2&&(nm.includes(x)||x.includes(nm))});
+ $('ctCli').innerHTML='<option value="__new">New client'+(ctRes.ai.name?': '+esc(ctRes.ai.name):'')+'</option>'+L.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');$('ctCli').value=m?m.id:'__new';
+ $('ctRes').hidden=false;$('ctRes').scrollIntoView({behavior:'smooth',block:'start'})}
+$('ctGo').onclick=async()=>{const msg=t=>$('ctMsg').textContent=t;$('ctGo').disabled=true;const r=await analyseFiles(ctFiles,msg);if(r){showCt(r);msg('Done. Check the red flags against the report.')}$('ctGo').disabled=!ctFiles.length};
+$('ctSave').onclick=()=>{if(!ctRes)return;const v=$('ctCli').value;const t=today();
+ if(v==='__new'){const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:ctRes.ai.name||'New client',phone:'',product:'BCS',stage:'Enquiry',lead:'Normal Lead',src:'',post:'',stageSince:t,next:addDays(t,7),last:'',notes:'',docs:{},created:t,ctos:ctRes.k,ctosAi:ctRes.ai};save(c);toast('Added '+c.name+' with CTOS result',null,c.id)}
+ else{const c=C[v];if(!c)return;const prev={...c};save({...c,ctos:ctRes.k,ctosAi:ctRes.ai});toast('CTOS result saved to '+c.name,prev)}};
+$('ctCopy').onclick=async()=>{if(!ctRes)return;try{await navigator.clipboard.writeText(ctText(ctRes.ai.name,evalCk(ctRes.k),ctRes.ai));toast('CTOS summary copied')}catch(e){toast('Couldn\'t copy automatically.')}};
+/* CTOS analysis inside the client form */
+function pickCk(F){ckFiles=pdfOnly(F);$('ckFn').textContent=ckFiles.length?ckFiles[0].name:'Choose CTOS report (PDF)';$('ckRun').disabled=!ckFiles.length;$('ckMsg').textContent=F.length&&!ckFiles.length?'Please choose a PDF file.':''}
+$('ckFile').addEventListener('change',e=>pickCk([...e.target.files]));dropZone($('ckDrop'),pickCk);
+$('ckRun').onclick=async()=>{const msg=t=>$('ckMsg').textContent=t;const id=editId;$('ckRun').disabled=true;
+ const r=await analyseFiles(ckFiles,msg);$('ckRun').disabled=!ckFiles.length;if(!r)return;const res=parseCt(r);
+ if(id&&C[id])save({...C[id],ctos:res.k,ctosAi:res.ai});else ckPending=res;
+ if(editId===id&&$('ov').classList.contains('on'))drawCk(res.k,res.ai);
+ msg(id?'Done and saved to this client. Check the red flags against the report.':'Done. Press Save to keep it with this client.')};
+
+const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', YS · '+new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+route();load();
+window.addEventListener('storage',e=>{if(e.key==='ysc_clients')load()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

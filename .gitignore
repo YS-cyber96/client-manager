@@ -1,0 +1,10 @@
+# Never publish client data or reports
+*.pdf
+*.json
+!manifest.webmanifest
+backups/
+data/
+private/
+.env
+.claude/
+node_modules/
